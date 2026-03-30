@@ -1,0 +1,78 @@
+{
+  "info": {
+    "_postman_id": "8a5d4c2e-7c7b-4f0c-9d2f-7a2f6f0db001",
+    "name": "site-bff",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get User Profile - Success",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/site-bff/user/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "site-bff",
+            "user",
+            "1"
+          ]
+        },
+        "description": "Агрегированный профиль пользователя с заказами."
+      },
+      "response": []
+    },
+    {
+      "name": "Get User Profile - Empty Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/site-bff/user/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "site-bff",
+            "user",
+            "2"
+          ]
+        },
+        "description": "Пользователь найден, но список заказов пуст."
+      },
+      "response": []
+    },
+    {
+      "name": "Get User Profile - User Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/site-bff/user/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "site-bff",
+            "user",
+            "999"
+          ]
+        },
+        "description": "Проверка ответа 404, если пользователь не найден."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
